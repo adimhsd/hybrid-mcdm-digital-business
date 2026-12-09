@@ -1,0 +1,54 @@
+{
+  "best_overall_mcdm": "CRITIC__MABAC",
+  "best_hybrid_geo_mcdm": "Hybrid_Geo__MABAC",
+  "comparisons": {
+    "Hybrid_Geo__MABAC_vs_Entropy__MABAC": {
+      "mean_diff": 0.00515,
+      "ci95": [
+        0.00102,
+        0.00913
+      ],
+      "p_value_two_sided": 0.02
+    },
+    "Hybrid_Geo__MABAC_vs_CRITIC__MABAC": {
+      "mean_diff": -0.00249,
+      "ci95": [
+        -0.00461,
+        -0.00064
+      ],
+      "p_value_two_sided": 0.012
+    },
+    "Hybrid_Geo__MABAC_vs_MEREC__MABAC": {
+      "mean_diff": 0.0038,
+      "ci95": [
+        0.0002,
+        0.00786
+      ],
+      "p_value_two_sided": 0.04
+    },
+    "Hybrid_Geo__MABAC_vs_Hybrid_Lin__MABAC": {
+      "mean_diff": -0.00129,
+      "ci95": [
+        -0.00195,
+        -0.0007
+      ],
+      "p_value_two_sided": 0.0
+    },
+    "Hybrid_Geo__MABAC_vs_Supervised_LogisticRegression": {
+      "mean_diff": -0.00476,
+      "ci95": [
+        -0.01303,
+        0.00334
+      ],
+      "p_value_two_sided": 0.24
+    },
+    "Hybrid_Geo__MABAC_vs_Supervised_RandomForest": {
+      "mean_diff": -0.00345,
+      "ci95": [
+        -0.01529,
+        0.00851
+      ],
+      "p_value_two_sided": 0.556
+    }
+  }
+}

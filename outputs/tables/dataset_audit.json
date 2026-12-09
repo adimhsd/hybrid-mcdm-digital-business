@@ -1,0 +1,22 @@
+{
+  "dataset_name": "UCI Taiwanese Bankruptcy Prediction (ID 572)",
+  "doi": "10.24432/C5004D",
+  "license": "CC BY 4.0",
+  "sha256": "67BF2E7C75490F7AD3F76BBCE57D49CDC25967CDAB607527B94F944863FA14D8",
+  "n_enterprises": 6819,
+  "n_raw_features": 95,
+  "n_missing_total": 0,
+  "n_healthy": 6599,
+  "n_bankrupt": 220,
+  "bankruptcy_prevalence_pct": 3.226,
+  "n_selected_criteria": 10,
+  "n_benefit": 6,
+  "n_cost": 4,
+  "panel50_composition": {
+    "total": 50,
+    "healthy": 25,
+    "bankrupt": 25,
+    "seed": 42
+  },
+  "excluded_audit_notes": "Operating Expense Rate (TEJ mixed scale p99=9.79e+09) replaced by Total expense/Assets [0,1]; Interest Expense Ratio (non-monotonic directionality AUC=0.2824) replaced by Current Liability to Current Assets [0,1] (AUC=0.8097)."
+}

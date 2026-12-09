@@ -1,0 +1,22 @@
+{
+  "Entropy__MOORA": 0.402,
+  "Entropy__MABAC": 1.451,
+  "Entropy__MARCOS": 1.241,
+  "Entropy__TOPSIS": 1.306,
+  "CRITIC__MOORA": 0.648,
+  "CRITIC__MABAC": 1.854,
+  "CRITIC__MARCOS": 0.848,
+  "CRITIC__TOPSIS": 0.776,
+  "MEREC__MOORA": 0.491,
+  "MEREC__MABAC": 1.178,
+  "MEREC__MARCOS": 0.721,
+  "MEREC__TOPSIS": 0.967,
+  "Hybrid_Geo__MOORA": 0.649,
+  "Hybrid_Geo__MABAC": 1.208,
+  "Hybrid_Geo__MARCOS": 0.881,
+  "Hybrid_Geo__TOPSIS": 1.159,
+  "Hybrid_Lin__MOORA": 0.32,
+  "Hybrid_Lin__MABAC": 1.172,
+  "Hybrid_Lin__MARCOS": 0.537,
+  "Hybrid_Lin__TOPSIS": 0.59
+}

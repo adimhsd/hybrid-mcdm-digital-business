@@ -1,0 +1,9 @@
+criteria_set,weight_scheme,ranker,ROC_AUC,PR_AUC,Bottom10_Capture_Pct,Bottom10_Lift,top_weight_criterion_index,top_weight
+canonical_replaced,Entropy,MABAC,0.9141,0.3175,70.45,7.045,8,0.2602
+canonical_replaced,CRITIC,MABAC,0.9219,0.3599,73.18,7.318,9,0.1408
+canonical_replaced,MEREC,MABAC,0.9156,0.3353,69.55,6.955,1,0.1474
+canonical_replaced,Hybrid_Geo,MABAC,0.9193,0.3455,70.45,7.045,8,0.1395
+original_candidates,Entropy,MABAC,0.7304,0.101,20.45,2.045,9,0.4126
+original_candidates,CRITIC,MABAC,0.8125,0.1477,33.64,3.364,9,0.2077
+original_candidates,MEREC,MABAC,0.8743,0.2544,55.0,5.5,1,0.1444
+original_candidates,Hybrid_Geo,MABAC,0.7934,0.1384,31.36,3.136,9,0.2439

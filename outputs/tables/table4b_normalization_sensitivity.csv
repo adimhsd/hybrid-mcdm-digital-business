@@ -1,0 +1,13 @@
+Ranker,Canonical_Norm,Tested_Norm,Panel50_Spearman,Panel50_Kendall,Panel50_WS,Panel50_Top10_Overlap_Pct,Full6819_Spearman,Full6819_WS
+MOORA,vector,vector,1.0,1.0,1.0,100.0,1.0,1.0
+MOORA,vector,minmax,0.996,0.9624,0.9947,100.0,0.9946,0.9999
+MOORA,vector,linear_ratio,0.9526,0.8253,0.9913,80.0,0.8997,0.9989
+MABAC,minmax,vector,0.996,0.9624,0.997,100.0,0.9946,0.9999
+MABAC,minmax,minmax,1.0,1.0,1.0,100.0,1.0,1.0
+MABAC,minmax,linear_ratio,0.9452,0.8073,0.9887,80.0,0.9131,0.9989
+MARCOS,linear_ratio,vector,1.0,1.0,1.0,100.0,1.0,1.0
+MARCOS,linear_ratio,minmax,0.9452,0.8073,0.983,80.0,0.9131,0.9976
+MARCOS,linear_ratio,linear_ratio,1.0,1.0,1.0,100.0,1.0,1.0
+TOPSIS,vector,vector,1.0,1.0,1.0,100.0,1.0,1.0
+TOPSIS,vector,minmax,0.988,0.9135,0.9832,90.0,0.9845,0.9996
+TOPSIS,vector,linear_ratio,0.9355,0.8139,0.9995,80.0,0.8193,0.9991

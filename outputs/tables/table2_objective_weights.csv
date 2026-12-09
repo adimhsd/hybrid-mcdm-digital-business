@@ -1,0 +1,11 @@
+Code,Criterion,Type,Full_Entropy,Full_CRITIC,Full_MEREC,Full_Hybrid_Geo,Full_Hybrid_Lin,Panel50_Hybrid_Geo
+C1,ROA (After Tax),Benefit,0.02316,0.08472,0.14739,0.07242,0.08509,0.10379
+C2,Operating Gross Margin,Benefit,0.04385,0.09973,0.13171,0.09112,0.09176,0.1177
+C3,Current Ratio,Benefit,0.15975,0.08146,0.09086,0.1158,0.11069,0.11286
+C4,Working Capital / Assets,Benefit,0.05004,0.09656,0.1372,0.09549,0.0946,0.11118
+C5,Total Asset Turnover,Benefit,0.10615,0.14074,0.11169,0.12989,0.11953,0.12405
+C6,Cash Flow Rate,Benefit,0.0328,0.07862,0.13226,0.07652,0.08123,0.06939
+C7,Debt Ratio,Cost,0.07332,0.11016,0.03428,0.07138,0.07258,0.06107
+C8,Borrowing Dependency,Cost,0.26017,0.08973,0.08861,0.13953,0.14617,0.10494
+C9,Total Expense / Assets,Cost,0.1485,0.14077,0.06982,0.12422,0.1197,0.11957
+C10,Current Liab. / Current Assets,Cost,0.10226,0.07752,0.05619,0.08363,0.07865,0.07546

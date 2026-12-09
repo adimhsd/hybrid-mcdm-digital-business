@@ -1,0 +1,8 @@
+# Verified with Python 3.12.16 (see outputs/tables/run_manifest.json)
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+pyarrow==26.0.1

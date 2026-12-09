@@ -1,0 +1,29 @@
+{
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "random_state": 42,
+  "dataset": "UCI Taiwanese Bankruptcy Prediction (ID 572, DOI 10.24432/C5004D)",
+  "dataset_sha256": "67BF2E7C75490F7AD3F76BBCE57D49CDC25967CDAB607527B94F944863FA14D8",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "pyarrow": "26.0.1"
+  },
+  "primary_eps_shift": 0.01,
+  "winsorization_quantiles": [
+    0.01,
+    0.99
+  ],
+  "montecarlo_dirichlet_trials_per_alpha": 1000,
+  "montecarlo_alphas": [
+    10,
+    50,
+    100
+  ],
+  "rank_reversal_stochastic_repeats": 50,
+  "bootstrap_ci_iterations": 1000
+}
