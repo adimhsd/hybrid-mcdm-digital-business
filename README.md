@@ -3,7 +3,7 @@
 Repositori resmi ini berisi dataset, kode program Python (*first-principles* tanpa ketergantungan pustaka MCDM eksternal), hasil uji statistik, grafik publikasi resolusi tinggi, dan daftar pustaka untuk mendukung keterulangan (*reproducibility*) penelitian pada artikel ilmiah berikut:
 
 > **Comparative Objective Weighting and Compromise Multi-Criteria Optimization Framework with Sensitivity and Rank Reversal Analysis for Strategic Digital Business Decisions**  
-> Adi Muhamad Muhsidi\*, Qona'ah El Hasan, Arief Surya Lesmana, Satria Abadi, Muhamad Rifaldi  
+> Adi Muhamad Muhsidi\*, Arief Surya Lesmana, Satria Abadi
 > *Department of Digital Business, Faculty of Economics and Business, Universitas Kuningan, Indonesia*  
 > *Faculty of Computing and Meta-Technology, Universiti Pendidikan Sultan Idris, Malaysia*  
 > Target Jurnal: *Journal of Mathematics Instruction, Social Research and Opinion* (MISRO), Applied Mathematics Track
