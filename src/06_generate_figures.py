@@ -1,5 +1,6 @@
 import json
 import warnings
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -31,7 +32,7 @@ plt.rcParams.update({
     "axes.spines.right": False,
 })
 
-# Colorblind-safe + grayscale-distinct styles for MISRO print
+# Colorblind-safe + grayscale-distinct styles for journal print
 RANKER_STYLES = {
     "MOORA":  {"color": "#0072B2", "ls": "-",          "marker": "o", "hatch": ""},
     "MABAC":  {"color": "#D55E00", "ls": "--",         "marker": "s", "hatch": "//"},
@@ -47,7 +48,7 @@ WEIGHT_STYLES = {
 }
 
 
-def fig1_architecture():
+def fig1_architecture(eps_dir=None):
     fig, ax = plt.subplots(figsize=(11.8, 4.4))
     ax.set_xlim(0, 26)
     ax.set_ylim(0, 5.2)
@@ -89,7 +90,7 @@ def fig1_architecture():
 
     box(17.2, 1.05, 8.4, 1.45, "#E69F00",
         "4B. External Ground-Truth Validation (m = 6,819)",
-        "Zero-Training Distress Screening (Bankrupt? in {0,1})\nROC-AUC (95% CI), PR-AUC, Bottom-K% Capture & Lift\nBenchmarked vs. 10-Fold CV Supervised Baselines",
+        "Label-Free Distress Screening (Bankrupt? in {0,1})\nROC-AUC (95% CI), PR-AUC, Bottom-K% Capture & Lift\nBenchmarked vs. 10-Fold CV Supervised Baselines",
         tc="#111111")
 
     # Preprocessing bar at bottom left
@@ -106,6 +107,8 @@ def fig1_architecture():
 
     plt.tight_layout()
     fig.savefig(FIGURES_DIR / "fig1_hybrid_mcdm_architecture.png", bbox_inches="tight", dpi=300)
+    if eps_dir is not None:
+        fig.savefig(Path(eps_dir) / "fig1_hybrid_mcdm_architecture.eps", format="eps", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -279,7 +282,7 @@ def fig6_rank_reversal():
     x = np.arange(len(levels))
     w = 0.19
 
-    # Panel A: Mean Pairwise Rank-Reversal Rate (%) — lower is better
+    # Panel A: Mean Pairwise Rank-Reversal Rate (%) - lower is better
     ax = axes[0]
     for ri, rm in enumerate(rankers):
         sub = rr[rr["Ranker"] == rm].set_index("Deletion_Level").loc[levels]
@@ -297,7 +300,7 @@ def fig6_rank_reversal():
     ax.legend(loc="upper left", frameon=True)
     ax.set_ylim(0, max(rr["Mean_Pairwise_RR_Rate_Pct"].max() * 1.25, 1.0))
 
-    # Panel B: Top-10 Exact Order Preservation (%) — higher is better
+    # Panel B: Top-10 Exact Order Preservation (%) - higher is better
     ax = axes[1]
     for ri, rm in enumerate(rankers):
         sub = rr[rr["Ranker"] == rm].set_index("Deletion_Level").loc[levels]
@@ -320,17 +323,17 @@ def fig6_rank_reversal():
     plt.close(fig)
 
 
-def fig7_external_ground_truth():
+def fig7_external_ground_truth(eps_dir=None):
     d = np.load(DATA_DIR / "prepared_matrices.npz")
     y = d["y"]
     risk = np.load(DATA_DIR / "ground_truth_risk_scores.npz")
     curves = pd.read_csv(TABLES_DIR / "ground_truth_capture_curves.csv")
 
     series_spec = [
-        ("Hybrid_Geo__MOORA",             "HybG-MOORA (Zero-Train)",    "#0072B2", "-",          "o"),
-        ("Hybrid_Geo__MABAC",             "HybG-MABAC (Zero-Train)",    "#D55E00", "--",         "s"),
-        ("Hybrid_Geo__MARCOS",            "HybG-MARCOS (Zero-Train)",   "#009E73", "-.",         "^"),
-        ("Hybrid_Geo__TOPSIS",            "HybG-TOPSIS (Zero-Train)",   "#555555", ":",          "D"),
+        ("Hybrid_Geo__MOORA",             "HybG-MOORA (Label-Free)",    "#0072B2", "-",          "o"),
+        ("Hybrid_Geo__MABAC",             "HybG-MABAC (Label-Free)",    "#D55E00", "--",         "s"),
+        ("Hybrid_Geo__MARCOS",            "HybG-MARCOS (Label-Free)",   "#009E73", "-.",         "^"),
+        ("Hybrid_Geo__TOPSIS",            "HybG-TOPSIS (Label-Free)",   "#555555", ":",          "D"),
         ("Supervised_LogisticRegression", "Logistic Reg. (10-Fold CV)", "#CC79A7", (0, (5, 2, 1, 2)), "v"),
         ("Supervised_RandomForest",       "Random Forest (10-Fold CV)", "#111111", (0, (8, 3)),  "P"),
     ]
@@ -368,6 +371,8 @@ def fig7_external_ground_truth():
 
     plt.tight_layout()
     fig.savefig(FIGURES_DIR / "fig7_external_ground_truth_validation.png", bbox_inches="tight", dpi=300)
+    if eps_dir is not None:
+        fig.savefig(Path(eps_dir) / "fig7_external_ground_truth_validation.eps", format="eps", bbox_inches="tight")
     plt.close(fig)
 
 

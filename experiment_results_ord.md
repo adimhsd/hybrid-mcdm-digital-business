@@ -1,11 +1,15 @@
-# Empirical Mathematical Results Report — Tema 2 (MISRO, SINTA 2 — Applied Mathematics)
+# Empirical Mathematical Results Report: Hybrid MCDM Framework (*Operations Research and Decisions*)
 
-- **Corresponding Author:** Adi Muhamad Muhsidi, S.Si., M.Kom. (Program Studi S1 Bisnis Digital, FEB Universitas Kuningan, Indonesia)
-- **International Collaborator:** Dr. Satria Abadi (`satriaabadi@meta.upsi.edu.my`, Faculty of Computing and Meta-Technology, Universiti Pendidikan Sultan Idris, Malaysia)
-- **Target Journal:** *Journal of Mathematics Instruction, Social Research and Opinion* (MISRO) — **SINTA 2**, e-ISSN `2962-7842`, *Applied Mathematics* track (10–16 pages, English, zero acronyms in title)
+- **Article Title:** *Comparative Objective Weighting and Compromise Multi-Criteria Optimization Framework with Sensitivity and Rank Reversal Analysis for Strategic Digital Business Decisions*
+- **Authors:**
+  - **Adi Muhamad Muhsidi*** (Corresponding Author, ORCID: `0009-0000-7024-9942`, `adi.muhamad@uniku.ac.id`), *Department of Digital Business, Faculty of Economics and Business, Universitas Kuningan, Indonesia*
+  - **Fahmi Yusuf** (ORCID: `0000-0002-6535-9650`, `fahmionline@uniku.ac.id`), *Department of Information Systems, Faculty of Computer Science, Universitas Kuningan, Indonesia*
+  - **Satria Abadi** (ORCID: `0000-0001-7355-9428`, `satriaabadi@meta.upsi.edu.my`), *Faculty of Computing and Meta-Technology, Universiti Pendidikan Sultan Idris, Malaysia*
+- **Target Journal:** *Operations Research and Decisions* (ORD), Wrocław University of Science and Technology (`https://www.ord.pwr.edu.pl`), Diamond Open Access (Scopus Q3)
+- **Keywords:** `Bankruptcy Prediction, CRITIC, Digital Financial Services, MABAC, Mathematical Stability`
 - **Dataset:** UCI Taiwanese Bankruptcy Prediction (Dataset ID 572, DOI: `10.24432/C5004D`, CC BY 4.0; foundational paper Liang et al., 2016, *European Journal of Operational Research*, DOI: `10.1016/j.ejor.2016.01.012`)
 - **Dataset Checksum (`data/taiwanese_bankruptcy.csv`):** SHA-256 `67BF2E7C75490F7AD3F76BBCE57D49CDC25967CDAB607527B94F944863FA14D8` (`11.456.101` bytes)
-- **Reproducible Environment:** CPython `3.12.16` (`.venv`), `RANDOM_STATE = 42`, pure `numpy`/`scipy` mathematical implementations from original peer-reviewed equations (`src/mcdm_core.py`; zero black-box MCDM packages). All numbers below are 100% verified from real execution outputs in `outputs/tables/`.
+- **Reproducible Environment:** CPython `3.12.16`, `RANDOM_STATE = 42`, pure `numpy`/`scipy` mathematical implementations from original peer-reviewed equations (`src/mcdm_core.py`; zero black-box MCDM packages). All numbers below are 100% verified from real execution outputs in `outputs/tables/`.
 
 ---
 
@@ -15,11 +19,11 @@ Sumber file: `outputs/tables/dataset_audit.json`, `outputs/tables/table1_criteri
 
 - **Audit Dataset Penuh:** `6.819` perusahaan nyata, `95` fitur mentah, `0` nilai hilang (*missing values*), `6.599` perusahaan sehat (`Bankrupt? = 0`), dan `220` perusahaan bangkrut (`Bankrupt? = 1`; prevalensi **`3,226%`**).
 - **Skala Validasi Ganda:**
-  1. **Large-Scale Decision Matrix ($m = 6.819$):** Untuk uji skalabilitas komputasi (runtime 16 kombinasi hanya **`0,32` s.d. `1,85` ms**) dan validasi eksternal *ground-truth*.
+  1. **Large-Scale Decision Matrix ($m = 6.819$):** Untuk uji skalabilitas komputasi (runtime seluruh `20` kombinasi model hanya **`0,32` s.d. `1,85` ms**) dan validasi eksternal *ground-truth*.
   2. **Stratified Controlled Panel ($m = 50$):** `25` sehat + `25` bangkrut secara deterministik (`RANDOM_STATE = 42`, `outputs/tables/panel50_decision_matrix.csv`) untuk matriks peringkat eksplisit, *OAT weight perturbation*, simulasi Monte Carlo Dirichlet, dan *Rank-Reversal Robustness Test*.
 - **Catatan Transparan Seleksi Kriteria Pra-Pemodelan:** Dua kandidat awal dari metadata diganti sebelum pemodelan setelah audit distribusi nyata: `Operating Expense Rate` (memiliki artefak skala campuran TEJ `p99 = 9,79e+09`, AUC tunggal `0,5163`) diganti dengan `Total expense/Assets` (`[0, 1]`, AUC `0,6337`), dan `Interest Expense Ratio` (non-monoton di TEJ, AUC `0,2824`) diganti dengan `Current Liability to Current Assets` (`[0, 1]`, AUC `0,8097`). *Winsorization* `[1%, 99%]` diterapkan untuk menahan outlier ekstrem rasio likuiditas (`Current Ratio` mentah `max = 2,75e+09` $\rightarrow$ `p99 = 0,07459`).
 
-### Table 1 — 10 Canonical Financial Health Criteria Across 5 Pillars (6 Benefit $\Omega_b$, 4 Cost $\Omega_c$)
+### Table 1: 10 Canonical Financial Health Criteria Across 5 Pillars (6 Benefit $\Omega_b$, 4 Cost $\Omega_c$)
 
 | Code | Criterion Name | Pillar | Type | Win. Median | Healthy Median | Bankrupt Median | Mann-Whitney $p$ | Single-Criterion ROC-AUC |
 | :-: | :--- | :--- | :-: | ---: | ---: | ---: | :---: | :---: |
@@ -40,7 +44,7 @@ Sumber file: `outputs/tables/dataset_audit.json`, `outputs/tables/table1_criteri
 
 Sumber file: `outputs/tables/table2_objective_weights.csv`, `outputs/tables/weights_barycenter_optimality.csv`, `outputs/tables/weights_epsilon_winsor_sensitivity.csv` | Figur: `outputs/figures/fig2_objective_weights_and_corr.png`
 
-### Table 2 — Objective Criterion Weights (`m = 6.819`, $\varepsilon = 0,01$) & Controlled Panel (`m = 50`)
+### Table 2: Objective Criterion Weights (`m = 6.819`, $\varepsilon = 0,01$) & Controlled Panel (`m = 50`)
 
 | Code | Criterion | Type | Entropy | CRITIC | MEREC | **Hybrid Geo (KL)** | Hybrid Lin ($L_2$) | Panel-50 Hybrid Geo |
 | :-: | :--- | :-: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -56,7 +60,7 @@ Sumber file: `outputs/tables/table2_objective_weights.csv`, `outputs/tables/weig
 | `C10` | Current Liab. / Current Assets | Cost | 0,10226 | 0,07752 | 0,05619 | 0,08363 | 0,07865 | 0,07546 |
 
 - **Verifikasi Numerik Proposisi Barycenter pada Simpleks $\Delta^{9}$:**
-  - **`Hybrid_Geo` (Multiplicative Geometric Consensus)** secara ketat meminimalkan rata-rata divergensi Kullback-Leibler terhadap `{Entropy, CRITIC, MEREC}`: **`Mean KL = 0,090867`** (vs `Hybrid_Lin = 0,093003`, `CRITIC = 0,118909`, `MEREC = 0,199380`, `Entropy = 0,213375`), sekaligus menekan volatilitas bobot ekstrem Entropy (`CV = 0,7333`, `max = 0,2602`) menjadi seimbang (`CV = 0,2537`, `max = 0,1395`).
+  - **`Hybrid_Geo` (Multiplicative Geometric Consensus)** secara ketat meminimalkan rata-rata divergensi Kullback-Leibler terhadap `{Entropy, CRITIC, MEREC}`: **`Mean KL = 0,090867`** (vs `Hybrid_Lin = 0,093003`, `CRITIC = 0,118909`, `MEREC = 0,199380`, `Entropy = 0,213375`), sekaligus menekan volatilitas bobot ekstrem Entropy (`CV = 0,7333`, `max = 0,26017`) menjadi seimbang (`CV = 0,2537`, `max = 0,13953`).
   - **`Hybrid_Lin` (Arithmetic Centroid)** secara ketat meminimalkan rata-rata jarak kuadrat Euclidean (`Mean L2² = 0,017326` vs `Hybrid_Geo = 0,017734`).
 - **Temuan Matematis Sensitivitas Shift $\varepsilon$ & Winsorization:**
   - **CRITIC bersifat 100% invarian terhadap pergeseran afine positif $\varepsilon$** (`L1 deviation = 0,00000`, `Spearman = 1,0000` di seluruh $\varepsilon \in \{10^{-4}, 10^{-3}, 10^{-2}, 10^{-1}, 1,0\}$).
@@ -74,7 +78,7 @@ Sumber file: `outputs/tables/table3_panel50_rankings.csv`, `outputs/tables/table
   - Panel ($m=50$): **Spearman $\rho = 0,9621$**, **Kendall $\tau = 0,8594$**, **Sałabun $WS = 0,9856$**.
   - Skala Penuh ($m=6.819$): **Spearman $\rho = 0,9264$**, **Kendall $\tau = 0,7938$**, **Sałabun $WS = 0,9952$**.
 - **Pasangan Tertinggi di bawah `Hybrid_Geo`:** **MOORA vs MABAC** mencapai kesepakatan hampir sempurna ($\rho = 0,9960$, $\tau = 0,9624$, $WS = 0,9959$ di Panel-50; $\rho = 0,9946$, $WS = 0,9999$ di Full-6.819). Sebaliknya, **MARCOS** menunjukkan deviasi struktural terbesar terhadap metode lain pada ekor distribusi skala penuh ($\rho = 0,8701$ vs TOPSIS, $\rho = 0,8997$ vs MOORA, $\rho = 0,9131$ vs MABAC) akibat sifat non-linear normalisasi rasio biaya $n_{ij} = \min/\tilde{x}_{ij}$.
-- **Kemurnian Peringkat Panel-50 (`table3_panel50_rankings.csv`):** Keempat peranking sepakat 100% pada peringkat #1 (`F12`, sehat) dan #2 (`F14`, sehat). Seluruh **Top-18 perusahaan** (`100%`) adalah perusahaan sehat (`Bankrupt = 0`), sedangkan **19 dari 20 perusahaan terbawah** (`95%`) adalah perusahaan yang benar-benar bangkrut (`Bankrupt = 1`).
+- **Kemurnian Peringkat Panel-50 (`table3_panel50_rankings.csv`):** Keempat peranking sepakat 100% pada peringkat #1 (`F12`, sehat) dan #2 (`F14`, sehat). Seluruh **Top-18 perusahaan** (`100%`) adalah perusahaan sehat (`Bankrupt = 0`), sedangkan **18 dari 20 perusahaan terbawah** (`90%`) adalah perusahaan yang benar-benar bangkrut (`Bankrupt = 1`), dengan `F50` dan `F37` konsisten berada pada peringkat 49 dan 50 untuk MOORA, MABAC, dan TOPSIS.
 
 ### 3.2 Audit Dampak Teknik Normalisasi (*Vector* vs *Min-Max* vs *Linear Ratio*)
 - **MOORA & MABAC sangat stabil antara normalisasi *Vector* dan *Min-Max*:** $\rho = 0,9960$, $WS \ge 0,9947$, dan **100% Top-10 Overlap** pada Panel-50 ($\rho = 0,9946$ pada Full-6.819).
@@ -89,7 +93,7 @@ Sumber file: `outputs/tables/table5a_oat_sensitivity.csv`, `outputs/tables/table
 ### 4.1 One-At-a-Time (OAT) Weight Perturbation ($\pm 10\%$ s.d. $\pm 50\%$ pada Kriteria Dominan `C5`)
 - Pada gangguan ekstrem **`+50%`** bobot `C5`: **MABAC** paling stabil ($\rho = 0,9939$, $\tau = 0,9559$, **Top-10 Retention = `100%`**), diikuti **MARCOS** ($\rho = 0,9924$, $WS = 0,9974$, Top-10 `90%`) dan **MOORA** ($\rho = 0,9896$, Top-10 `90%`), sedangkan **TOPSIS** paling rentan ($\rho = 0,9587$, $\tau = 0,8580$, Top-10 turun ke `80%`).
 
-### 4.2 Table 5b — Monte Carlo Dirichlet Simulation ($S = 1.000$ Skenario per $\alpha \in \{10, 50, 100\}$)
+### 4.2 Table 5b: Monte Carlo Dirichlet Simulation ($S = 1.000$ Skenario per $\alpha \in \{10, 50, 100\}$)
 
 | $\alpha$ (Ketidakpastian) | Ranker | Mean Spearman $\rho$ ($\pm$SD) | 5th-Pct $\rho$ | Mean Sałabun $WS$ ($\pm$SD) | 5th-Pct $WS$ | Mean Top-10 Retention / RAI (%) |
 | :-: | :--- | :---: | :-: | :---: | :-: | :-: |
@@ -106,7 +110,7 @@ Sumber file: `outputs/tables/table5a_oat_sensitivity.csv`, `outputs/tables/table
 | **100** *(Rendah)* | MARCOS | 0,9908 ($\pm$0,0061) | 0,9794 | **0,9964** ($\pm$0,0041) | **0,9882** | 91,50% |
 | **100** *(Rendah)* | TOPSIS | 0,9701 ($\pm$0,0207) | 0,9294 | 0,9821 ($\pm$0,0178) | 0,9496 | 85,36% |
 
-### 4.3 Table 6 — Rank-Reversal Robustness Test (Panel $m=50$)
+### 4.3 Table 6: Rank-Reversal Robustness Test (Panel $m=50$)
 
 | Protokol Uji | Level Penghapusan | MOORA (RR% / Top-10 Exact%) | **MABAC (RR% / Top-10 Exact%)** | **MARCOS (RR% / Top-10 Exact%)** | TOPSIS (RR% / Top-10 Exact%) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -115,41 +119,41 @@ Sumber file: `outputs/tables/table5a_oat_sensitivity.csv`, `outputs/tables/table
 | **Stochastic Non-Top-10** (50 ulangan) | 10% (5 alt.) | 0,584% / 50,0% | **0,081% / 86,0%** | 0,099% / 84,0% | 0,729% / 42,0% |
 | **Stochastic Non-Top-10** (50 ulangan) | 20% (10 alt.) | 1,056% / 10,0% | 0,282% / 56,0% | **0,190% / 72,0%** | 1,264% / 4,0% |
 
-> **Temuan Aljabar Kritis:** **MABAC** mencatat ketahanan sempurna pada penghapusan alternatif terburuk berurutan (**`100%` Top-10 exact order preserved**, pairwise RR hanya `0,156%`), dan bersama **MARCOS** (`0,025%–0,190%` RR pada penghapusan acak) terbukti **4,5× hingga 16× lebih tahan *rank-reversal*** dibandingkan **TOPSIS** (`1,264%–2,639%` RR; Top-10 exact order jatuh ke `0–4%`) dan **MOORA** (`1,056%–1,442%` RR).
+> **Temuan Aljabar Kritis:** **MABAC** mencatat ketahanan sempurna pada penghapusan alternatif terburuk berurutan (**`100,0%` Top-10 exact order preserved**, *pairwise RR* hanya `0,156%`, atau `16,9×` lebih rendah daripada TOPSIS `2,639%` dan `9,2×` lebih rendah daripada MOORA `1,442%`). Pada penghapusan acak non-Top-10 (`5%–20%`), **MABAC** (`0,053%–0,282%` RR) dan **MARCOS** (`0,025%–0,190%` RR) terbukti **3,7× hingga 15,4× lebih tahan *rank-reversal*** dibandingkan **TOPSIS** (`0,385%–1,264%` RR; *4,5× hingga 15,4×* lebih rendah) dan **MOORA** (`0,328%–1,056%` RR; *3,7× hingga 13,1×* lebih rendah).
 
 ---
 
-## 5. External Ground-Truth Validation ($m = 6.819$): Zero-Training MCDM vs Supervised ML
+## 5. External Ground-Truth Validation ($m = 6.819$): Label-Free MCDM vs Supervised ML
 
 Sumber file: `outputs/tables/table7_external_ground_truth.csv`, `outputs/tables/ground_truth_capture_curves.csv`, `outputs/tables/ground_truth_significance.json` | Figur: `outputs/figures/fig7_external_ground_truth_validation.png`
 
-### Table 7 — External Bankruptcy Risk Discrimination (`m = 6.819`, 220 Actual Bankruptcies)
+### Table 7: External Bankruptcy Risk Discrimination (`m = 6.819`, 220 Actual Bankruptcies)
 
 | Paradigma | Weight Scheme | Ranker | **ROC-AUC [95% Bootstrap CI]** | **PR-AUC** | Bottom-5% Capture (Lift) | **Bottom-10% Capture (Lift)** | Bottom-20% Capture (Lift) |
 | :--- | :--- | :--- | :---: | :-: | :---: | :---: | :---: |
-| Zero-Training MCDM | Entropy | MOORA | 0,9122 [0,8936–0,9310] | 0,3073 | 44,55% (8,91×) | 70,91% (7,09×) | 86,36% (4,32×) |
-| Zero-Training MCDM | Entropy | MABAC | 0,9141 [0,8959–0,9326] | 0,3175 | 46,82% (9,36×) | 70,45% (7,05×) | 86,82% (4,34×) |
-| Zero-Training MCDM | Entropy | MARCOS | 0,8595 [0,8335–0,8872] | 0,2550 | 43,18% (8,64×) | 60,91% (6,09×) | 76,82% (3,84×) |
-| Zero-Training MCDM | Entropy | TOPSIS | 0,9023 [0,8821–0,9221] | 0,2780 | 41,36% (8,27×) | 65,91% (6,59×) | 84,09% (4,20×) |
-| Zero-Training MCDM | CRITIC | MOORA | 0,9214 [0,9048–0,9386] | 0,3546 | 50,91% (10,18×) | 71,82% (7,18×) | **88,18%** (4,41×) |
-| **Zero-Training MCDM** | **CRITIC** | **MABAC** | **0,9219 [0,9053–0,9388]** | **0,3599** | 52,73% (10,55×) | **73,18% (7,32×)** | 87,73% (4,39×) |
-| Zero-Training MCDM | CRITIC | MARCOS | 0,8783 [0,8584–0,8994] | 0,2367 | 40,45% (8,09×) | 59,55% (5,96×) | 77,27% (3,86×) |
-| Zero-Training MCDM | CRITIC | TOPSIS | 0,9160 [0,8982–0,9327] | 0,3263 | 47,27% (9,45×) | 69,09% (6,91×) | 87,27% (4,36×) |
-| Zero-Training MCDM | MEREC | MOORA | 0,9179 [0,9004–0,9356] | 0,3405 | 53,18% (10,64×) | 69,55% (6,96×) | 87,27% (4,36×) |
-| Zero-Training MCDM | MEREC | MABAC | 0,9156 [0,8984–0,9331] | 0,3353 | 50,91% (10,18×) | 69,55% (6,96×) | 86,82% (4,34×) |
-| Zero-Training MCDM | MEREC | MARCOS | 0,8898 [0,8710–0,9098] | 0,2437 | 41,82% (8,36×) | 62,27% (6,23×) | 78,64% (3,93×) |
-| Zero-Training MCDM | MEREC | TOPSIS | 0,9193 [0,9021–0,9371] | 0,3440 | **53,64%** (10,73×) | **73,18% (7,32×)** | 85,91% (4,30×) |
-| Zero-Training MCDM | Hybrid_Geo | MOORA | 0,9187 [0,9016–0,9367] | 0,3391 | 50,00% (10,00×) | 70,00% (7,00×) | 87,27% (4,36×) |
-| **Zero-Training MCDM** | **Hybrid_Geo** | **MABAC** | **0,9193 [0,9017–0,9368]** | **0,3455** | 52,27% (10,45×) | 70,45% (7,05×) | 87,73% (4,39×) |
-| Zero-Training MCDM | Hybrid_Geo | MARCOS | 0,8706 [0,8483–0,8936] | 0,2389 | 41,36% (8,27×) | 59,55% (5,96×) | 77,27% (3,86×) |
-| Zero-Training MCDM | Hybrid_Geo | TOPSIS | 0,9172 [0,8996–0,9352] | 0,3245 | 45,91% (9,18×) | 71,36% (7,14×) | 87,73% (4,39×) |
-| Zero-Training MCDM | Hybrid_Lin | MABAC | 0,9206 [0,9036–0,9378] | 0,3463 | 51,82% (10,36×) | 70,45% (7,05×) | **88,18%** (4,41×) |
+| Label-Free MCDM | Entropy | MOORA | 0,9122 [0,8936–0,9310] | 0,3073 | 44,55% (8,91×) | 70,91% (7,09×) | 86,36% (4,32×) |
+| Label-Free MCDM | Entropy | MABAC | 0,9141 [0,8959–0,9326] | 0,3175 | 46,82% (9,36×) | 70,45% (7,05×) | 86,82% (4,34×) |
+| Label-Free MCDM | Entropy | MARCOS | 0,8595 [0,8335–0,8872] | 0,2550 | 43,18% (8,64×) | 60,91% (6,09×) | 76,82% (3,84×) |
+| Label-Free MCDM | Entropy | TOPSIS | 0,9023 [0,8821–0,9221] | 0,2780 | 41,36% (8,27×) | 65,91% (6,59×) | 84,09% (4,20×) |
+| Label-Free MCDM | CRITIC | MOORA | 0,9214 [0,9048–0,9386] | 0,3546 | 50,91% (10,18×) | 71,82% (7,18×) | **88,18%** (4,41×) |
+| **Label-Free MCDM** | **CRITIC** | **MABAC** | **0,9219 [0,9053–0,9388]** | **0,3599** | 52,73% (10,55×) | **73,18% (7,32×)** | 87,73% (4,39×) |
+| Label-Free MCDM | CRITIC | MARCOS | 0,8783 [0,8584–0,8994] | 0,2367 | 40,45% (8,09×) | 59,55% (5,96×) | 77,27% (3,86×) |
+| Label-Free MCDM | CRITIC | TOPSIS | 0,9160 [0,8982–0,9327] | 0,3263 | 47,27% (9,45×) | 69,09% (6,91×) | 87,27% (4,36×) |
+| Label-Free MCDM | MEREC | MOORA | 0,9179 [0,9004–0,9356] | 0,3405 | 53,18% (10,64×) | 69,55% (6,96×) | 87,27% (4,36×) |
+| Label-Free MCDM | MEREC | MABAC | 0,9156 [0,8984–0,9331] | 0,3353 | 50,91% (10,18×) | 69,55% (6,96×) | 86,82% (4,34×) |
+| Label-Free MCDM | MEREC | MARCOS | 0,8898 [0,8710–0,9098] | 0,2437 | 41,82% (8,36×) | 62,27% (6,23×) | 78,64% (3,93×) |
+| Label-Free MCDM | MEREC | TOPSIS | 0,9193 [0,9021–0,9371] | 0,3440 | **53,64%** (10,73×) | **73,18% (7,32×)** | 85,91% (4,30×) |
+| Label-Free MCDM | Hybrid_Geo | MOORA | 0,9187 [0,9016–0,9367] | 0,3391 | 50,00% (10,00×) | 70,00% (7,00×) | 87,27% (4,36×) |
+| **Label-Free MCDM** | **Hybrid_Geo** | **MABAC** | **0,9193 [0,9017–0,9368]** | **0,3455** | 52,27% (10,45×) | 70,45% (7,05×) | 87,73% (4,39×) |
+| Label-Free MCDM | Hybrid_Geo | MARCOS | 0,8706 [0,8483–0,8936] | 0,2389 | 41,36% (8,27×) | 59,55% (5,96×) | 77,27% (3,86×) |
+| Label-Free MCDM | Hybrid_Geo | TOPSIS | 0,9172 [0,8996–0,9352] | 0,3245 | 45,91% (9,18×) | 71,36% (7,14×) | 87,73% (4,39×) |
+| Label-Free MCDM | Hybrid_Lin | MABAC | 0,9206 [0,9036–0,9378] | 0,3463 | 51,82% (10,36×) | 70,45% (7,05×) | **88,18%** (4,41×) |
 | *Supervised (10-Fold CV)* | *Supervised* | *Logistic Reg.* | *0,9243 [0,9076–0,9416]* | *0,3598* | *53,18% (10,64×)* | *74,55% (7,46×)* | *89,09% (4,45×)* |
 | *Supervised (10-Fold CV)* | *Supervised* | *Random Forest* | *0,9230 [0,9067–0,9385]* | *0,3470* | *56,36% (11,27×)* | *73,64% (7,36×)* | *87,27% (4,36×)* |
 
-- **Temuan Utama untuk MISRO (Headline Finding):**
-  1. **Daya Diskriminasi *Zero-Training* Setara *Supervised ML*:** **CRITIC–MABAC** meraih **`ROC-AUC = 0,9219`** dan **`PR-AUC = 0,3599`** (bahkan menyamai Logistic Regression `0,3598` dan melampaui Random Forest `0,3470`!), sementara **Hybrid_Geo–MABAC** meraih **`ROC-AUC = 0,9193`** (`PR-AUC = 0,3455`) — uji *paired bootstrap* membuktikan bahwa `Hybrid_Geo–MABAC` **signifikan lebih unggul** daripada `Entropy–MABAC` (`p = 0,020`) dan `MEREC–MABAC` (`p = 0,040`), serta **tidak berbeda signifikan secara statistik** terhadap *Supervised Logistic Regression* (`p = 0,240`) maupun *Supervised Random Forest* (`p = 0,556`)!
-  2. **Trade-Off Matematis MABAC vs MARCOS:** Meskipun MARCOS unggul tipis pada *Rank-Reversal* acak (`0,190%` vs `0,282%`), operator normalisasi rasio biayanya mengompresi ekor perusahaan berutang tinggi sehingga AUC turun ke `0,8706–0,8898`. **MABAC** (dipasangkan dengan CRITIC atau Hybrid Geometric Consensus) terbukti menjadi **solusi Pareto-optimal** — unggul #1 di validasi *ground-truth* (`0,9193–0,9219`), #1 di stabilitas Monte Carlo Dirichlet (`Spearman = 0,9503–0,9917`), dan #1 pada ketahanan *Sequential Worst Deletion* (`100%` Top-10 exact order preserved)!
+- **Temuan Utama untuk ORD (Headline Finding):**
+  1. **Daya Diskriminasi *Label-Free* Setara *Supervised ML*:** **CRITIC–MABAC** meraih **`ROC-AUC = 0,9219`** dan **`PR-AUC = 0,3599`** (menyamai *10-Fold CV Logistic Regression* `0,3598` dan melampaui *Random Forest* `0,3470`, dengan `Bottom-10% Capture = 73,18%`, `Lift = 7,32×`). Sementara itu, **Hybrid_Geo–MABAC** meraih **`ROC-AUC = 0,9193`** (`PR-AUC = 0,3455`, `Bottom-10% Capture = 70,45%`, `Lift = 7,05×`). Uji *paired bootstrap* (`1.000` resample) membuktikan bahwa `Hybrid_Geo–MABAC` **signifikan lebih unggul** daripada `Entropy–MABAC` (`p = 0,020`, `mean_diff = +0,00515`) dan `MEREC–MABAC` (`p = 0,040`, `mean_diff = +0,00380`), serta **tidak berbeda signifikan secara statistik** terhadap *Supervised Logistic Regression* (`p = 0,240`) maupun *Supervised Random Forest* (`p = 0,556`). Secara transparan, `CRITIC–MABAC` (`p = 0,012`, `mean_diff = -0,00249`) dan `Hybrid_Lin–MABAC` (`p < 0,001`, `mean_diff = -0,00129`) mencatat selisih kecil yang signifikan secara statistik di atas `Hybrid_Geo–MABAC`, namun `Hybrid_Geo–MABAC` tetap unik karena menjamin optimalitas *information-theoretic KL-barycenter* lintas ketiga pembobot dasar.
+  2. **Trade-Off Matematis MABAC vs MARCOS:** Meskipun MARCOS unggul tipis pada *Rank-Reversal* acak (`0,190%` vs `0,282%`), operator normalisasi rasio biayanya mengompresi ekor perusahaan berutang tinggi sehingga AUC turun ke `0,8595–0,8898`. **MABAC** (dipasangkan dengan CRITIC atau Multiplicative Geometric Consensus) terbukti menjadi **solusi Pareto-optimal**: unggul #1 di validasi *ground-truth* (`0,9193–0,9219`), #1 di stabilitas Monte Carlo Dirichlet (`Spearman = 0,9503–0,9917`, RAI `94,72%`), dan #1 pada ketahanan *Sequential Worst Deletion* (`100,0%` Top-10 exact order preserved).
 
 ---
 

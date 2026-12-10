@@ -2,7 +2,7 @@ from pathlib import Path
 
 RANDOM_STATE = 42
 
-PROJ_DIR = Path(r"C:\Users\adimhsd\OpenBot\Shared\riset-bkd\semester-2-hybrid-dss")
+PROJ_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJ_DIR / "data"
 SRC_DIR = PROJ_DIR / "src"
 OUT_DIR = PROJ_DIR / "outputs"

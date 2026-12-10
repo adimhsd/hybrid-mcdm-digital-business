@@ -101,7 +101,7 @@ ID  - salabun2020new
 TI  - A New Coefficient of Rankings Similarity in Decision-Making Problems
 AU  - Sałabun, Wojciech
 AU  - Urbaniak, Karol
-T2  - Lecture Notes in Computer Science
+BT  - Lecture Notes in Computer Science
 PY  - 2020
 SP  - 632
 EP  - 645
@@ -429,18 +429,16 @@ UR  - https://doi.org/10.1007/s10479-024-06445-z
 ER  - 
 
 TY  - JOUR
-ID  - muhsidi2024decision
-TI  - Decision Support System Using the Multi-Objective Optimization Based on Ratio Analysis (MOORA) Method to Determine the World of Work Partners Competency Test at SMK Karnas Sindangwangi
-AU  - Muhsidi, Adi Muhamad
-AU  - Kosim, Kosim
-AU  - Rifa Aksar, Fadila
-JO  - Journal of Mathematics Instruction, Social Research and Opinion
+ID  - ersoy2024comparison
+TI  - Comparison of multi-criteria decision-making methods with the same normalization procedure based on real-life applications
+JO  - Operations Research and Decisions
 PY  - 2024
-VL  - 3
-IS  - 2
-PB  - Global Edu Health Universe
-DO  - 10.58421/misro.v3i2.249
-UR  - https://doi.org/10.58421/misro.v3i2.249
+VL  - 34
+IS  - 3
+SP  - 87
+EP  - 100
+DO  - 10.37190/ord240305
+UR  - https://doi.org/10.37190/ord240305
 ER  - 
 
 TY  - JOUR
@@ -476,4 +474,18 @@ EP  - 412
 PB  - Universitas Bumigora
 DO  - 10.30812/matrik.v25i2.6210
 UR  - https://doi.org/10.30812/matrik.v25i2.6210
+ER  - 
+
+TY  - JOUR
+ID  - kacprzak2024new
+TI  - A new similarity measure for rankings obtained in MCDM problems using different normalization techniques
+AU  - Kacprzak, Dariusz
+JO  - Operations Research and Decisions
+PY  - 2024
+VL  - 34
+IS  - 2
+SP  - 47
+EP  - 64
+DO  - 10.37190/ord240204
+UR  - https://doi.org/10.37190/ord240204
 ER  - 
