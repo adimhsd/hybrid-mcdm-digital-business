@@ -5,4 +5,3 @@ __pycache__/
 .env
 Thumbs.db
 .DS_Store
-push_to_github.ps1

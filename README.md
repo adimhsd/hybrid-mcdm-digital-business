@@ -41,6 +41,42 @@ Penilaian kelayakan kredit dan mitra usaha pada layanan keuangan digital membutu
 
 ---
 
+## Visualisasi Hasil Analisis & Optimasi
+
+### 1. Arsitektur Kerangka Kerja Hybrid MCDM & Validasi 4 Pilar
+
+![Arsitektur Kerangka Kerja Hybrid MCDM dan Validasi 4 Pilar](outputs/figures/fig1_hybrid_mcdm_architecture.png)
+
+Alur komparatif empat tahap memadukan `10` kriteria keuangan kontinu pada `m = 6.819` perusahaan, `4` skema pembobotan objektif (`Shannon Entropy`, `CRITIC`, `MEREC`, dan `Hybrid_Geo`), dan `4` operator kompromi (`MOORA`, `MABAC`, `MARCOS`, `TOPSIS`) untuk membentuk `16` model hibrida yang diaudit secara internal maupun eksternal tanpa label.
+
+### 2. Distribusi Bobot Objektif & Matriks Korelasi Antar-Kriteria
+
+![Distribusi Bobot Objektif dan Matriks Korelasi Antar-Kriteria](outputs/figures/fig2_objective_weights_and_corr.png)
+
+Grafik batang (kiri) memperlihatkan perbedaan penekanan bobot antar-metode pada `10` kriteria (6 *benefit*, 4 *cost*) dengan `Hybrid_Geo` sebagai konsensus barycenter KL (`Mean KL = 0,0909`), sementara matriks korelasi Pearson (kanan) memetakan ketergantungan antar-rasio keuangan.
+
+### 3. Uji Sensitivitas Bobot OAT & Simulasi Monte Carlo Dirichlet
+
+![Uji Sensitivitas Bobot OAT dan Simulasi Monte Carlo Dirichlet](outputs/figures/fig5_weight_sensitivity_oat_mc.png)
+
+Perturbasi bobot *One-At-a-Time* (`±10%` hingga `±50%`) dan `1.000` simulasi *Monte Carlo Dirichlet* membuktikan bahwa `MABAC`, `MOORA`, dan `MARCOS` mempertahankan stabilitas korelasi peringkat jauh lebih tinggi dibanding `TOPSIS` pada ketidakpastian bobot tinggi (`alpha = 10`) maupun moderat (`alpha = 50`).
+
+### 4. Analisis Ketahanan Pembalikan Peringkat (*Rank Reversal*)
+
+![Analisis Ketahanan Pembalikan Peringkat antar Operator MCDM](outputs/figures/fig6_rank_reversal_robustness.png)
+
+Pada penghapusan sekuensial terburuk (`1..10` langkah) serta penghapusan acak (`5%`, `10%`, `20%`), `MABAC` mempertahankan `100,0%` urutan eksak Top-10 dengan tingkat pembalikan berpasangan hanya `0,156%`, jauh lebih tahan dibanding `TOPSIS` (`0,0%` Top-10 dan `2,639%` *pairwise reversal*).
+
+### 5. Validasi Eksternal Kurva ROC & Gain Penangkapan Kebangkrutan
+
+![Validasi Eksternal Kurva ROC dan Gain Penangkapan Kebangkrutan](outputs/figures/fig7_external_ground_truth_validation.png)
+
+Evaluasi tanpa label pada `6.819` perusahaan (`220` kasus bangkrut aktual) menunjukkan `CRITIC-MABAC` (`ROC-AUC 0,9219`, `lift 7,32x`) dan `Hybrid_Geo-MABAC` (`ROC-AUC 0,9193`) menyamai kinerja model *supervised* `10-Fold CV Logistic Regression` (`0,9243`) dan `Random Forest` (`0,9230`).
+
+**Figur pendukung lainnya di [`outputs/figures/`](outputs/figures/):** [Matriks Kesepakatan Peringkat 16 x 16 (`fig3_rank_agreement_16x16.png`)](outputs/figures/fig3_rank_agreement_16x16.png) dan [Sensitivitas Normalisasi Silang (`fig4_normalization_sensitivity.png`)](outputs/figures/fig4_normalization_sensitivity.png).
+
+---
+
 ## Struktur Repositori
 
 ```text
@@ -60,23 +96,42 @@ requirements.txt               Daftar dependensi Python terkunci (CPython 3.12.1
 
 ## Cara Menjalankan dan Mereproduksi Pipeline
 
-Teruji pada Python `3.12.16` dengan `RANDOM_STATE = 42`. Buka terminal di folder root repositori, lalu jalankan langkah berikut:
+Teruji pada Python `3.12.16` dengan `RANDOM_STATE = 42`. Buka terminal di folder root repositori, lalu buat serta aktifkan lingkungan virtual Python (`.venv`) sesuai terminal yang digunakan:
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python src/run_all.py
-```
+1. **Buat lingkungan virtual:**
+   ```bash
+   python -m venv .venv
+   ```
+   - **Git Bash (Windows):** `source .venv/Scripts/activate`
+   - **Windows CMD:** `.venv\Scripts\activate.bat`
+   - **Windows PowerShell:** `.venv\Scripts\Activate.ps1`
+   - **Linux / macOS:** `source .venv/bin/activate`
 
-Pada sistem Linux/macOS dengan *bash*, aktifkan lingkungan virtual melalui `source .venv/bin/activate` sebelum memasang dependensi dan menjalankan `python src/run_all.py`. Untuk menjalankan audit konsistensi repositori dan uji sensitivitas kriteria awal, jalankan:
+2. **Pasang dependensi dan jalankan pipeline lengkap:**
+   ```bash
+   pip install -r requirements.txt
+   python src/run_all.py
+   ```
 
-```powershell
+Untuk menjalankan audit konsistensi repositori dan uji sensitivitas kriteria awal, jalankan:
+
+```bash
 python qa/qa_audit.py
 python qa/original_criteria_robustness.py
 ```
 
 Seluruh tabel (`.csv`, `.json`) di `outputs/tables/` dan tujuh grafik (`.png`) di `outputs/figures/` dibuat ulang secara deterministik.
+
+### Sinkronisasi Manual ke GitHub (Git Bash / CMD)
+
+Untuk menyinkronkan pembaruan repositori ke GitHub secara manual melalui Git Bash atau terminal CMD:
+
+```bash
+git status
+git add -A
+git commit -m "Perbarui artefak eksperimen dan dokumentasi"
+git push origin main
+```
 
 ---
 
