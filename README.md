@@ -1,15 +1,16 @@
-# Comparative Objective Weighting and Compromise Multi-Criteria Optimization Framework with Sensitivity and Rank Reversal Analysis for Strategic Digital Business Decisions
+# Comparative Objective Weighting and Compromise Multi-Criteria Optimization with Sensitivity and Rank Reversal Analysis for Digital Business
 
-Repositori reproduktibilitas resmi yang memuat dataset, implementasi Python *first-principles* (tanpa pustaka kotak hitam MCDM), tabel hasil uji statistik, tujuh figur publikasi resolusi tinggi (`300 DPI`), skrip audit, dan daftar pustaka terverifikasi untuk artikel ilmiah pada jurnal **Operations Research and Decisions (ORD)** ([www.ord.pwr.edu.pl](https://www.ord.pwr.edu.pl)), Wrocław University of Science and Technology:
+Repositori reproduktibilitas resmi yang memuat dataset, implementasi Python *first-principles* (tanpa pustaka kotak hitam MCDM), tabel hasil uji statistik, tujuh figur publikasi resolusi tinggi (`300 DPI`), skrip audit, dan daftar pustaka terverifikasi (30 referensi ber-DOI):
 
-> **Comparative Objective Weighting and Compromise Multi-Criteria Optimization Framework with Sensitivity and Rank Reversal Analysis for Strategic Digital Business Decisions**  
+> **Comparative Objective Weighting and Compromise Multi-Criteria Optimization with Sensitivity and Rank Reversal Analysis for Digital Business**  
 > **Adi Muhamad Muhsidi*** (ORCID: [0009-0000-7024-9942](https://orcid.org/0009-0000-7024-9942), `adi.muhamad@uniku.ac.id`)  
 > *Department of Digital Business, Faculty of Economics and Business, Universitas Kuningan, Indonesia*  
 > **Fahmi Yusuf** (ORCID: [0000-0002-6535-9650](https://orcid.org/0000-0002-6535-9650), `fahmionline@uniku.ac.id`)  
 > *Department of Information Systems, Faculty of Computer Science, Universitas Kuningan, Indonesia*  
 > **Satria Abadi** (ORCID: [0000-0001-7355-9428](https://orcid.org/0000-0001-7355-9428), `satriaabadi@meta.upsi.edu.my`)  
 > *Faculty of Computing and Meta-Technology, Universiti Pendidikan Sultan Idris, Malaysia*  
-> **Kata Kunci:** `Bankruptcy Prediction, CRITIC, Digital Financial Services, MABAC, Mathematical Stability`
+> **Target Journal:** *Croatian Operational Research Review* (CRORR), ISSN `1848-9931`  
+> **Keywords:** `bankruptcy prediction, digital financial services, mathematical stability, multi-criteria decision analysis, rank reversal`
 
 ---
 
@@ -49,9 +50,9 @@ outputs/
   figures/                     Tujuh figur publikasi resolusi tinggi 300 DPI (fig1..fig7.png)
   tables/                      Tabel hasil eksperimen (.csv), uji signifikansi, timing (.json), dan run_manifest.json
 qa/                            Skrip audit konsistensi (qa_audit.py) dan uji sensitivitas kriteria awal (original_criteria_robustness.py)
-references/                    Daftar pustaka terverifikasi ORD (30 entri ber-DOI: references_ord_complete.bib dan .ris)
+references/                    Daftar pustaka terverifikasi (30 entri ber-DOI: references_crorr_complete.bib dan references_crorr_complete.ris)
 dataset_and_design.md          Dokumentasi desain dataset, definisi 10 kriteria kontinu, dan formulasi matematis
-experiment_results_ord.md      Laporan lengkap seluruh hasil empiris dan uji signifikansi untuk ORD
+experiment_results.md          Laporan lengkap seluruh hasil empiris dan uji signifikansi
 requirements.txt               Daftar dependensi Python terkunci (CPython 3.12.16)
 ```
 

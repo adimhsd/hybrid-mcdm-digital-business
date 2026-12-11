@@ -1,12 +1,12 @@
-# Empirical Mathematical Results Report: Hybrid MCDM Framework (*Operations Research and Decisions*)
+# Empirical Mathematical Results Report: Hybrid MCDM Framework (Croatian Operational Research Review / CRORR)
 
-- **Article Title:** *Comparative Objective Weighting and Compromise Multi-Criteria Optimization Framework with Sensitivity and Rank Reversal Analysis for Strategic Digital Business Decisions*
+- **Article Title:** *Comparative Objective Weighting and Compromise Multi-Criteria Optimization with Sensitivity and Rank Reversal Analysis for Digital Business*
 - **Authors:**
   - **Adi Muhamad Muhsidi*** (Corresponding Author, ORCID: `0009-0000-7024-9942`, `adi.muhamad@uniku.ac.id`), *Department of Digital Business, Faculty of Economics and Business, Universitas Kuningan, Indonesia*
   - **Fahmi Yusuf** (ORCID: `0000-0002-6535-9650`, `fahmionline@uniku.ac.id`), *Department of Information Systems, Faculty of Computer Science, Universitas Kuningan, Indonesia*
   - **Satria Abadi** (ORCID: `0000-0001-7355-9428`, `satriaabadi@meta.upsi.edu.my`), *Faculty of Computing and Meta-Technology, Universiti Pendidikan Sultan Idris, Malaysia*
-- **Target Journal:** *Operations Research and Decisions* (ORD), Wrocław University of Science and Technology (`https://www.ord.pwr.edu.pl`), Diamond Open Access (Scopus Q3)
-- **Keywords:** `Bankruptcy Prediction, CRITIC, Digital Financial Services, MABAC, Mathematical Stability`
+- **Target Journal:** *Croatian Operational Research Review* (CRORR), Croatian Operational Research Society (HDOI), ISSN `1848-9931`
+- **Keywords:** `bankruptcy prediction, digital financial services, mathematical stability, multi-criteria decision analysis, rank reversal`
 - **Dataset:** UCI Taiwanese Bankruptcy Prediction (Dataset ID 572, DOI: `10.24432/C5004D`, CC BY 4.0; foundational paper Liang et al., 2016, *European Journal of Operational Research*, DOI: `10.1016/j.ejor.2016.01.012`)
 - **Dataset Checksum (`data/taiwanese_bankruptcy.csv`):** SHA-256 `67BF2E7C75490F7AD3F76BBCE57D49CDC25967CDAB607527B94F944863FA14D8` (`11.456.101` bytes)
 - **Reproducible Environment:** CPython `3.12.16`, `RANDOM_STATE = 42`, pure `numpy`/`scipy` mathematical implementations from original peer-reviewed equations (`src/mcdm_core.py`; zero black-box MCDM packages). All numbers below are 100% verified from real execution outputs in `outputs/tables/`.
@@ -151,7 +151,7 @@ Sumber file: `outputs/tables/table7_external_ground_truth.csv`, `outputs/tables/
 | *Supervised (10-Fold CV)* | *Supervised* | *Logistic Reg.* | *0,9243 [0,9076–0,9416]* | *0,3598* | *53,18% (10,64×)* | *74,55% (7,46×)* | *89,09% (4,45×)* |
 | *Supervised (10-Fold CV)* | *Supervised* | *Random Forest* | *0,9230 [0,9067–0,9385]* | *0,3470* | *56,36% (11,27×)* | *73,64% (7,36×)* | *87,27% (4,36×)* |
 
-- **Temuan Utama untuk ORD (Headline Finding):**
+- **Temuan Utama (Headline Finding):**
   1. **Daya Diskriminasi *Label-Free* Setara *Supervised ML*:** **CRITIC–MABAC** meraih **`ROC-AUC = 0,9219`** dan **`PR-AUC = 0,3599`** (menyamai *10-Fold CV Logistic Regression* `0,3598` dan melampaui *Random Forest* `0,3470`, dengan `Bottom-10% Capture = 73,18%`, `Lift = 7,32×`). Sementara itu, **Hybrid_Geo–MABAC** meraih **`ROC-AUC = 0,9193`** (`PR-AUC = 0,3455`, `Bottom-10% Capture = 70,45%`, `Lift = 7,05×`). Uji *paired bootstrap* (`1.000` resample) membuktikan bahwa `Hybrid_Geo–MABAC` **signifikan lebih unggul** daripada `Entropy–MABAC` (`p = 0,020`, `mean_diff = +0,00515`) dan `MEREC–MABAC` (`p = 0,040`, `mean_diff = +0,00380`), serta **tidak berbeda signifikan secara statistik** terhadap *Supervised Logistic Regression* (`p = 0,240`) maupun *Supervised Random Forest* (`p = 0,556`). Secara transparan, `CRITIC–MABAC` (`p = 0,012`, `mean_diff = -0,00249`) dan `Hybrid_Lin–MABAC` (`p < 0,001`, `mean_diff = -0,00129`) mencatat selisih kecil yang signifikan secara statistik di atas `Hybrid_Geo–MABAC`, namun `Hybrid_Geo–MABAC` tetap unik karena menjamin optimalitas *information-theoretic KL-barycenter* lintas ketiga pembobot dasar.
   2. **Trade-Off Matematis MABAC vs MARCOS:** Meskipun MARCOS unggul tipis pada *Rank-Reversal* acak (`0,190%` vs `0,282%`), operator normalisasi rasio biayanya mengompresi ekor perusahaan berutang tinggi sehingga AUC turun ke `0,8595–0,8898`. **MABAC** (dipasangkan dengan CRITIC atau Multiplicative Geometric Consensus) terbukti menjadi **solusi Pareto-optimal**: unggul #1 di validasi *ground-truth* (`0,9193–0,9219`), #1 di stabilitas Monte Carlo Dirichlet (`Spearman = 0,9503–0,9917`, RAI `94,72%`), dan #1 pada ketahanan *Sequential Worst Deletion* (`100,0%` Top-10 exact order preserved).
 

@@ -1,4 +1,4 @@
-"""Standalone repository audit for the hybrid-mcdm-digital-business ORD package."""
+"""Standalone repository audit for the hybrid-mcdm-digital-business CRORR package."""
 
 import csv
 import hashlib
@@ -21,6 +21,10 @@ FORBIDDEN_TERMS = (
     "Arief " + "Surya",
     "Muhamad " + "Rifaldi",
     "C:\\" + "Users\\",
+    "ord" + ".pwr.edu.pl",
+    "experiment_results" + "_ord",
+    "references_" + "ord_" + "complete",
+    "ord" + ".cls",
 )
 
 REQUIRED_FIGURES = [
@@ -93,9 +97,9 @@ def main() -> int:
                 legacy_hits.append(f"{p.relative_to(ROOT)}:{term}")
     record("zero_legacy_refs", len(legacy_hits) == 0, ", ".join(legacy_hits) or "clean")
 
-    # 3. ORD bibliography completeness (30 entries + 30 DOIs in both BibTeX and RIS)
-    bib_path = ROOT / "references" / "references_ord_complete.bib"
-    ris_path = ROOT / "references" / "references_ord_complete.ris"
+    # 3. CRORR bibliography completeness (30 entries + 30 DOIs in both BibTeX and RIS) and clean repo file alignment
+    bib_path = ROOT / "references" / "references_crorr_complete.bib"
+    ris_path = ROOT / "references" / "references_crorr_complete.ris"
     bib_txt = bib_path.read_text(encoding="utf-8") if bib_path.exists() else ""
     ris_txt = ris_path.read_text(encoding="utf-8") if ris_path.exists() else ""
     bib_entries = len(re.findall(r"^@", bib_txt, re.M))
@@ -103,10 +107,17 @@ def main() -> int:
     ris_entries = len(re.findall(r"^TY\s+-", ris_txt, re.M))
     ris_dois = len(re.findall(r"^DO\s+-", ris_txt, re.M))
     record(
-        "ord_references_30",
+        "crorr_references_30",
         bib_entries == 30 and bib_dois == 30 and ris_entries == 30 and ris_dois == 30,
         f"bib={bib_entries}/{bib_dois}, ris={ris_entries}/{ris_dois}",
     )
+    stale_files_absent = (
+        (ROOT / "experiment_results.md").exists()
+        and not (ROOT / ("experiment_results" + "_ord.md")).exists()
+        and not (ROOT / "references" / ("references_" + "ord_complete.bib")).exists()
+        and not (ROOT / "references" / ("references_" + "ord_complete.ris")).exists()
+    )
+    record("crorr_clean_filenames", stale_files_absent, "experiment_results.md present; stale ORD files removed")
 
     # 4. Dataset checksum, figures, and tables
     csv_path = ROOT / "data" / "taiwanese_bankruptcy.csv"
@@ -128,9 +139,9 @@ def main() -> int:
     # 5. README metadata and numerical parity against CSV/JSON outputs
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     authors_ok = all(
-        name in readme for name in ("Adi Muhamad Muhsidi", "Fahmi Yusuf", "Satria Abadi", "Operations Research and Decisions")
+        name in readme for name in ("Adi Muhamad Muhsidi", "Fahmi Yusuf", "Satria Abadi", "Croatian Operational Research Review")
     )
-    record("readme_ord_authors", authors_ok, "3 ORD authors + journal present")
+    record("readme_crorr_authors", authors_ok, "3 CRORR authors + journal present")
 
     t_bary = {r["Weight_Scheme"]: r for r in load_csv_rows(ROOT / "outputs" / "tables" / "weights_barycenter_optimality.csv")}
     t_agree = {r["Pair"]: r for r in load_csv_rows(ROOT / "outputs" / "tables" / "table4a_rank_agreement_summary.csv")}

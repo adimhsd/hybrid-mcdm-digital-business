@@ -1,12 +1,12 @@
-# Kurasi Dataset Publik & Desain Eksperimen Matematis Hybrid MCDM (Target: Operations Research and Decisions / ORD)
+# Kurasi Dataset Publik & Desain Eksperimen Matematis Hybrid MCDM (Target: Croatian Operational Research Review / CRORR)
 
 - **Penulis:**
   - **Adi Muhamad Muhsidi*** (Corresponding Author, ORCID: `0009-0000-7024-9942`, `adi.muhamad@uniku.ac.id`), *Department of Digital Business, Faculty of Economics and Business, Universitas Kuningan, Indonesia*
   - **Fahmi Yusuf** (ORCID: `0000-0002-6535-9650`, `fahmionline@uniku.ac.id`), *Department of Information Systems, Faculty of Computer Science, Universitas Kuningan, Indonesia*
   - **Satria Abadi** (ORCID: `0000-0001-7355-9428`, `satriaabadi@meta.upsi.edu.my`), *Faculty of Computing and Meta-Technology, Universiti Pendidikan Sultan Idris, Malaysia*
-- **Target Jurnal:** *Operations Research and Decisions* (ORD), Wrocław University of Science and Technology (`https://www.ord.pwr.edu.pl`), Diamond Open Access (Scopus Q3)
+- **Target Jurnal:** *Croatian Operational Research Review* (CRORR), Croatian Operational Research Society (HDOI), ISSN `1848-9931`
 - **Topik Penelitian:** Hybrid Multi-Criteria Decision Making berbasis pembobotan objektif (*Shannon Entropy*, *Criteria Importance Through Intercriteria Correlation* / CRITIC, *Method based on the Removal Effects of Criteria* / MEREC, dan *Multiplicative Geometric Consensus* / `Hybrid_Geo`) $\times$ pemeringkatan kompromi multikriteria (MOORA, MABAC, MARCOS, TOPSIS) + analisis sensitivitas normalisasi & bobot, uji ketahanan *rank-reversal*, dan validasi eksternal tanpa label (*label-free*) pada keputusan strategis Bisnis Digital
-- **Status Dokumen:** Tereksekusi & Terverifikasi (hasil empiris lengkap tercatat pada `experiment_results_ord.md` dan `outputs/tables/`)
+- **Status Dokumen:** Tereksekusi & Terverifikasi (hasil empiris lengkap tercatat pada `experiment_results.md` dan `outputs/tables/`)
 - **Prinsip Integritas:** Seluruh URL, status HTTP, DOI, lisensi, jumlah observasi, dan daftar nama variabel pada dokumen ini diverifikasi langsung dari API/metadata sumber resmi tanpa fabrikasi angka.
 
 ---
@@ -27,7 +27,7 @@ Ketiga opsi dataset berikut dievaluasi agar: (1) legal dan terbuka dengan lisens
 | **Skala Data & Missing Values** | **6.819** perusahaan, **95** fitur (**88 kontinu + 7 integer**), **0 missing values** | **180.519** transaksi, **53** kolom (~95,9 MB) $\rightarrow$ diagregasi ke ~50 kategori produk / ~118 produk | **1.000** pemohon kredit, **20** atribut (**7 integer, 11 kategorikal, 2 biner**), **0 missing values** |
 | **Struktur Kriteria Benefit vs Cost** | **Sangat Ideal (100% Rasio Kontinu):** 10 rasio finansial murni lintas 5 pilar (Profitabilitas, Likuiditas, Solvabilitas/Leverage, Efisiensi, Arus Kas) tanpa encoding kategorikal | **Sangat Baik (Agregat E-Commerce):** 8 kriteria Benefit (Sales, Profit/Order, On-Time Rate, Volume) & Cost (Shipping Days, Late Risk, Discount Rate, Fraud/Cancel Rate) | **Terbatas secara Aljabar:** Hanya 7 atribut numerik asli; 11 atribut kategorikal perlu konversi ordinal yang rawan kritik *scaling sensitivity* |
 | **Validasi Eksternal (*Ground-Truth*)** | **Sangat Kuat (Biner Eksplisit):** Status aktual `Bankrupt?` $\in \{0,1\}$ $\rightarrow$ evaluasi **ROC-AUC, PR-AUC, Bottom-K% Distress Capture & Lift** tanpa pelatihan *supervised* | **Menengah (Temporal Out-of-Time):** Validasi peringkat periode awal terhadap *realized profit* & *on-time fulfillment* periode berikutnya | **Kuat (Biner Eksplisit):** Status aktual `Good` vs `Bad` credit risk (700/300) $\rightarrow$ ROC-AUC, Precision@K, Lift |
-| **Kesesuaian Riset Operasi & ORD** | **Tertinggi (10/10):** ruang fitur $\mathbb{R}$ kontinu murni, struktur multikolinearitas kaya untuk uji CRITIC vs Entropy vs MEREC, plus validasi *large-scale MCDM* dan *ground-truth* | **Tinggi (8,5/10):** sangat kuat pada konteks e-commerce dan rantai pasok, namun berkas besar (~96 MB) dan butuh pra-agregasi yang mereduksi observasi mentah | **Sedang (7/10):** ringan dan populer, namun dominasi atribut kategorikal melemahkan analisis aljabar normalisasi/CRITIC/MEREC |
+| **Kesesuaian Riset Operasi & CRORR** | **Tertinggi (10/10):** ruang fitur $\mathbb{R}$ kontinu murni, struktur multikolinearitas kaya untuk uji CRITIC vs Entropy vs MEREC, plus validasi *large-scale MCDM* dan *ground-truth* | **Tinggi (8,5/10):** sangat kuat pada konteks e-commerce dan rantai pasok, namun berkas besar (~96 MB) dan butuh pra-agregasi yang mereduksi observasi mentah | **Sedang (7/10):** ringan dan populer, namun dominasi atribut kategorikal melemahkan analisis aljabar normalisasi/CRITIC/MEREC |
 
 ---
 
@@ -67,12 +67,12 @@ Ketiga opsi dataset berikut dievaluasi agar: (1) legal dan terbuka dengan lisens
 #### Opsi 3: UCI Statlog (German Credit Data) (Dataset ID 144) *(+ Catatan Sub-Varian ID 350)*
 - **Provenance & Akses:** UCI ID 144, DOI `10.24432/C5NC77`, CC BY 4.0, direct CSV HTTP 200 (`1.000` pemohon, 20 atribut, 0 missing values, 700 Good / 300 Bad).
 - **Kelebihan:** Sangat ringan (<150 KB), akrab di domain kredit mikro/UMKM digital, dan memiliki *ground-truth* risiko kredit langsung.
-- **Keterbatasan:** 11 dari 20 atribut bersifat kategorikal sehingga kurang murni untuk analisis aljabar di ORD. *(Sub-varian alternatif bila tetap memilih domain kredit konsumen: **UCI Default of Credit Card Clients ID 350**, DOI `10.24432/C55S3H`, CC BY 4.0, direct CSV HTTP 200, $N = 30.000$, 23 fitur seluruhnya integer/numerik, rujukan Yeh & Lien 2009 ESWA `10.1016/j.eswa.2007.12.020`.)*
+- **Keterbatasan:** 11 dari 20 atribut bersifat kategorikal sehingga kurang murni untuk analisis aljabar di CRORR. *(Sub-varian alternatif bila tetap memilih domain kredit konsumen: **UCI Default of Credit Card Clients ID 350**, DOI `10.24432/C55S3H`, CC BY 4.0, direct CSV HTTP 200, $N = 30.000$, 23 fitur seluruhnya integer/numerik, rujukan Yeh & Lien 2009 ESWA `10.1016/j.eswa.2007.12.020`.)*
 
-### 1.3 Rekomendasi Terpilih untuk *Operations Research and Decisions* (ORD)
+### 1.3 Rekomendasi Terpilih untuk *Croatian Operational Research Review* (CRORR)
 **Pilihan Terkunci: Opsi 1 (UCI Taiwanese Bankruptcy Prediction, ID 572, DOI `10.24432/C5004D`).**
 Alasan penentu:
-1. **Paling kuat untuk analisis metodologi di ORD** karena 100% kriteria rasio kontinu riil tanpa kompromi encoding kategorikal, memiliki struktur korelasi antar-kriteria nyata untuk membedah keunggulan aljabar Entropy vs CRITIC vs MEREC vs Hybrid Weights, dan langsung dapat diunduh HTTP 200 (~10,9 MB).
+1. **Paling kuat untuk analisis metodologi di CRORR** karena 100% kriteria rasio kontinu riil tanpa kompromi encoding kategorikal, memiliki struktur korelasi antar-kriteria nyata untuk membedah keunggulan aljabar Entropy vs CRITIC vs MEREC vs Hybrid Weights, dan langsung dapat diunduh HTTP 200 (~10,9 MB).
 2. **Menghadirkan kontribusi validasi ganda (Internal Mathematical Stability + External Ground-Truth ROC-AUC/Lift)** pada skala besar ($m = 6.819$ perusahaan) sekaligus panel evaluasi terperinci ($m = 50$), yang melampaui studi komparatif MCDM konvensional.
 3. **Kesesuaian penuh dengan Bisnis Digital dan Kolaborasi UNIKU–UPSI:** Penilaian kesehatan finansial korporasi/mitra bisnis untuk ekosistem *fintech*, *digital supply-chain finance*, dan *automated credit screening* sangat relevan dengan fokus riset Departemen Bisnis Digital, Sistem Informasi (UNIKU), dan Komputasi (UPSI Malaysia).
 
@@ -202,6 +202,6 @@ Masing-masing dari 4 skema bobot dipasangkan dengan 4 metode perangkingan (**16 
   - `src/03_mcdm_ranking_and_norm.py`: Eksekusi 16 kombinasi Hybrid MCDM + `Hybrid_Lin`, kesepakatan $16 \times 16$, audit normalisasi, dan pencatatan latensi skala penuh ($m = 6.819$).
   - `src/04_sensitivity_and_rank_reversal.py`: OAT $\pm 10\%..50\%$, Monte Carlo Dirichlet ($S = 1.000$), dan *Rank-Reversal* (Sequential & Stochastic).
   - `src/05_external_ground_truth.py`: Evaluasi ROC-AUC, PR-AUC, Bottom-K% Capture/Lift, Bootstrap 95% CI, uji signifikansi berpasangan, dan perbandingan *10-Fold CV* baseline *supervised*.
-  - `src/06_generate_figures.py`: Ekspor 7 figur publikasi 300 DPI (serta dukungan ekspor EPS vektor untuk keperluan produksi LaTeX ORD).
+  - `src/06_generate_figures.py`: Ekspor 7 figur publikasi 300 DPI (serta dukungan ekspor PDF/EPS vektor untuk keperluan produksi LaTeX CRORR).
   - `src/run_all.py`: Menjalankan skrip `01` hingga `06` secara berurutan dan menyimpan `outputs/tables/run_manifest.json`.
-- **Judul Resmi Artikel (ORD):** *"Comparative Objective Weighting and Compromise Multi-Criteria Optimization Framework with Sensitivity and Rank Reversal Analysis for Strategic Digital Business Decisions"*.
+- **Judul Resmi Artikel (CRORR):** *"Comparative Objective Weighting and Compromise Multi-Criteria Optimization with Sensitivity and Rank Reversal Analysis for Digital Business"*.
